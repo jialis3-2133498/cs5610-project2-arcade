@@ -20,6 +20,7 @@
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
 		"@sveltejs/adapter-auto": "^8.0.0",
+		"@sveltejs/adapter-node": "^6.0.6",
 		"@sveltejs/adapter-static": "^4.0.1",
 		"@sveltejs/kit": "^3.0.0",
 		"@sveltejs/vite-plugin-svelte": "^7.2.0",
@@ -36,6 +37,6 @@
 		"vite": "^8.3.0"
 	},
 	"dependencies": {
-		"@jialisheng/arcade-core": "^0.1.2"
+		"@jialisheng/arcade-core": "^0.2.0"
 	}
 }

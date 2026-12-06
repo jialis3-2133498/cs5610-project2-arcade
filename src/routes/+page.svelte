@@ -4,14 +4,70 @@
 
 <svelte:head>
 	<title>Home | Arcade</title>
-	<meta name="description" content="Explore my crossword puzzle and 2048 arcade games." />
+	<meta
+		name="description"
+		content="Explore and play Crossword, 2048 and Battleship arcade games."
+	/>
 </svelte:head>
 
-<h1>Welcome to My Crossword Puzzle Game</h1>
+<h1>Welcome to My Arcade</h1>
 
 <p>
-	I designed this mini crossword puzzle myself, and I hope you enjoy playing it. If you get stuck,
-	use the clues, think creatively, and keep trying.
+	Explore my collection of arcade games, challenge yourself, and have fun playing Crossword, 2048,
+	and Battleship.
 </p>
 
-<a href={resolve('/crossword')}>Play Crossword</a>
+<div class="game-container">
+	<article class="game-card">
+		<h2>Crossword</h2>
+		<p>Use the clues, think creatively, and solve the crossword puzzle.</p>
+		<a href={resolve('/crossword')}>Play Crossword</a>
+	</article>
+
+	<article class="game-card">
+		<h2>2048</h2>
+		<p>Combine matching tiles and challenge yourself to reach 2048.</p>
+		<a href={resolve('/2048')}>Play 2048</a>
+	</article>
+
+	<article class="game-card">
+		<h2>Battleship</h2>
+		<p>Challenge another player, locate enemy ships, and sink their entire fleet to win!</p>
+		<a href={resolve('/games/battleship')}>Play Battleship</a>
+	</article>
+</div>
+
+<style>
+	.game-container {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: var(--space-medium);
+		margin: var(--space-large) 0;
+	}
+
+	.game-card {
+		display: flex;
+		flex-direction: column;
+		background-color: var(--color-surface);
+		padding: var(--space-large);
+		border: 1px solid var(--color-muted);
+		border-radius: var(--radius-medium);
+	}
+
+	.game-card h2 {
+		margin-top: 0;
+	}
+
+	.game-card a {
+		margin-top: auto;
+		font-weight: bold;
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--tap-target-min);
+	}
+	@media (min-width: 48rem) {
+		.game-container {
+			grid-template-columns: repeat(3, 1fr);
+		}
+	}
+</style>

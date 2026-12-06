@@ -105,6 +105,11 @@
 	}
 </script>
 
+<svelte:head>
+	<title>2048 | Arcade</title>
+	<meta name="description" content="Combine matching tiles and challenge yourself to reach 2048." />
+</svelte:head>
+
 <svelte:window onkeydown={handleKeyDown} />
 
 <div class="game-page">

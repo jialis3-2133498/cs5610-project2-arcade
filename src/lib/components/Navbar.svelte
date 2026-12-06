@@ -1,6 +1,9 @@
 <script>
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
+	import Button from '#lib/components/Button.svelte';
+
+	let user = $derived(page.data.user);
 </script>
 
 <header>
@@ -36,6 +39,32 @@
 					2048
 				</a>
 			</li>
+
+			<li>
+				<a
+					href={resolve('/games/battleship')}
+					aria-current={page.url.pathname.startsWith('/games/battleship') ? 'page' : undefined}
+				>
+					Battleship
+				</a>
+			</li>
+
+			{#if user}
+				<li>{user.email}</li>
+				<li>
+					<form method="POST" action="/logout/">
+						<Button label="Log Out" type="submit" />
+					</form>
+				</li>
+			{:else}
+				<li>
+					<a href={resolve('/login')}>Log In</a>
+				</li>
+
+				<li>
+					<a href={resolve('/register')}>Register</a>
+				</li>
+			{/if}
 		</ul>
 	</nav>
 </header>

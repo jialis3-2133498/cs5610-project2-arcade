@@ -14,7 +14,10 @@
 
 <Navbar />
 
-<main class:crossword-layout={page.route.id === '/crossword'}>
+<main
+	class:crossword-layout={page.route.id === '/crossword'}
+	class:wide-layout={page.route.id === '/' || page.route.id?.startsWith('/games/battleship')}
+>
 	{@render children()}
 </main>
 
